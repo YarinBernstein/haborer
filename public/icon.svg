@@ -1,0 +1,38 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e11d2e" />
+      <stop offset="0.5" stop-color="#7c3aed" />
+      <stop offset="1" stop-color="#1d4fe1" />
+    </linearGradient>
+    <clipPath id="iconHeadClip">
+      <circle cx="256" cy="270" r="170" />
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#iconBg)" />
+
+  <circle cx="96" cy="272" r="33" fill="#f0b98a" stroke="#0b0b10" stroke-width="10" />
+  <circle cx="416" cy="272" r="33" fill="#f0b98a" stroke="#0b0b10" stroke-width="10" />
+  <circle cx="256" cy="270" r="170" fill="#f0b98a" />
+
+  <g clip-path="url(#iconHeadClip)">
+    <rect x="86" y="152" width="170" height="160" fill="#e11d2e" />
+    <rect x="256" y="152" width="170" height="160" fill="#1d4fe1" />
+  </g>
+  <rect x="252" y="152" width="8" height="160" fill="#0b0b10" opacity="0.35" />
+  <circle cx="256" cy="270" r="170" fill="none" stroke="#0b0b10" stroke-width="16" />
+
+  <path d="M114 171 L199 213" stroke="#0b0b10" stroke-width="24" stroke-linecap="round" />
+  <path d="M398 171 L313 213" stroke="#0b0b10" stroke-width="24" stroke-linecap="round" />
+
+  <ellipse cx="171" cy="251" rx="33" ry="26" fill="#0b0b10" />
+  <ellipse cx="341" cy="251" rx="33" ry="26" fill="#0b0b10" />
+
+  <path
+    d="M161.6 369.1 Q256 345.5 350.4 369.1 L341 421 Q256 440 171 421 Z"
+    fill="#ffffff"
+    stroke="#0b0b10"
+    stroke-width="9"
+  />
+</svg>
