@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import BoxerMascot from "@/components/BoxerMascot";
 import ArgumentSide from "@/components/ArgumentSide";
@@ -9,11 +9,14 @@ import EvidenceUpload from "@/components/EvidenceUpload";
 import SettleButton from "@/components/SettleButton";
 import LoadingOverlay from "@/components/LoadingOverlay";
 import ResultsScreen from "@/components/ResultsScreen";
+import IntroSplash from "@/components/IntroSplash";
+import { playBell } from "@/lib/sound";
 import type { EvidenceImage, JudgeVerdict } from "@/lib/types";
 
 type Stage = "form" | "loading" | "results";
 
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
   const [stage, setStage] = useState<Stage>("form");
   const [question, setQuestion] = useState("");
   const [redName, setRedName] = useState("");
@@ -26,8 +29,14 @@ export default function Home() {
 
   const canSubmit = redArgument.trim().length > 0 || blueArgument.trim().length > 0;
 
+  useEffect(() => {
+    const timer = setTimeout(() => setShowIntro(false), 2200);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleSettle = async () => {
     if (!canSubmit) return;
+    playBell();
     setError(null);
     setStage("loading");
 
@@ -124,6 +133,7 @@ export default function Home() {
       </div>
 
       <AnimatePresence>
+        {showIntro && <IntroSplash key="intro" />}
         {stage === "loading" && <LoadingOverlay key="loading" hasEvidence={images.length > 0} />}
         {stage === "results" && verdict && (
           <ResultsScreen

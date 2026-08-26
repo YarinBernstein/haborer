@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { toBlob } from "html-to-image";
+import confetti from "canvas-confetti";
 import BoxerMascot from "./BoxerMascot";
 import ShareVerdictButton, { type ShareStatus } from "./ShareVerdictButton";
+import { playVictoryCheer } from "@/lib/sound";
 import type { JudgeVerdict } from "@/lib/types";
 
 interface ResultsScreenProps {
@@ -31,6 +33,25 @@ export default function ResultsScreen({ verdict, redName, blueName, onReset }: R
     : isRed
       ? "from-red-dark via-red-side to-red-dark"
       : "from-blue-dark via-blue-side to-blue-dark";
+
+  useEffect(() => {
+    if (isNone) return;
+    const timer = setTimeout(() => {
+      playVictoryCheer();
+      confetti({
+        particleCount: 80,
+        spread: 65,
+        startVelocity: 32,
+        origin: { y: 0.35 },
+        ticks: 220,
+        scalar: 0.9,
+        colors: isRed ? ["#e11d2e", "#ff6b6b", "#ffffff"] : ["#1d4fe1", "#5b8bff", "#ffffff"],
+        disableForReducedMotion: true,
+      });
+    }, 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleShare = async () => {
     if (!cardRef.current || shareStatus === "working") return;
