@@ -1,0 +1,10 @@
+services:
+  haborer:
+    build: .
+    image: haborer-app:latest
+    container_name: haborer-app
+    ports:
+      - "${HABORER_PORT:-3300}:3000"
+    env_file:
+      - .env.local
+    restart: unless-stopped
