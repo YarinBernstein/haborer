@@ -2,7 +2,7 @@
 
 An AI judge that settles arguments between two people. The whole UI is in Hebrew (RTL). State your case, upload evidence, and let an impartial (and slightly cynical) AI pick exactly one winner — no ties.
 
-**Live:** https://app-phi-inky-80.vercel.app — deployed on Vercel, no setup needed to just use it.
+**Live:** https://haborer.vercel.app — deployed on Vercel, no setup needed to just use it.
 
 ## Stack
 

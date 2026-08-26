@@ -9,7 +9,7 @@ const rubik = Rubik({
   display: "swap",
 });
 
-const SITE_URL = "https://app-phi-inky-80.vercel.app";
+const SITE_URL = "https://haborer.vercel.app";
 const TITLE = "הבורר — תן לבינה המלאכותית להכריע";
 const DESCRIPTION = "שני צדדים. טענה אחת. שופט בינה מלאכותית חסר פניות מכריע מי צודק — בלי תיקו, בלי תירוצים.";
 
